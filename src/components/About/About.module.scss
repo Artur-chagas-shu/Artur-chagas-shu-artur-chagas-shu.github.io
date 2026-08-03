@@ -1,0 +1,122 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+
+
+.about {
+  @include section-padding;
+  position: relative;
+}
+
+.container {
+  @include container;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 60px;
+}
+
+.sectionNumber {
+  font-family: $font-mono;
+  font-size: 1.2rem;
+  color: $accent;
+  font-weight: 600;
+  opacity: 0.8;
+}
+
+.sectionTitle {
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -1px;
+  white-space: nowrap;
+}
+
+.titleLine {
+  flex: 1;
+  height: 1px;
+  background: $border-color;
+  margin-left: 16px;
+}
+
+.content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.textContent {
+  .paragraph {
+    font-size: 1.05rem;
+    color: $text-secondary;
+    line-height: 1.8;
+    margin-bottom: 20px;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.statCard {
+  @include glass-effect;
+  padding: 28px 24px;
+  text-align: center;
+  transition: all $transition-smooth;
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: rgba(108, 99, 255, 0.3);
+    box-shadow: $shadow-glow;
+  }
+}
+
+.statValue {
+  display: block;
+  font-size: 2.2rem;
+  font-weight: 800;
+  @include gradient-text;
+  margin-bottom: 6px;
+  font-family: $font-mono;
+}
+
+.statLabel {
+  font-size: 0.85rem;
+  color: $text-secondary;
+  font-weight: 500;
+}
+
+@include respond(tablet) {
+  .content {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .statsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@include respond(mobile) {
+  .statsGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .statCard {
+    padding: 20px 16px;
+  }
+
+  .statValue {
+    font-size: 1.8rem;
+  }
+}

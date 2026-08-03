@@ -1,0 +1,206 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+
+
+.contact {
+  @include section-padding;
+  background: $bg-secondary;
+}
+
+.container {
+  @include container;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.sectionNumber {
+  font-family: $font-mono;
+  font-size: 1.2rem;
+  color: $accent;
+  font-weight: 600;
+  opacity: 0.8;
+}
+
+.sectionTitle {
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -1px;
+  white-space: nowrap;
+}
+
+.titleLine {
+  flex: 1;
+  height: 1px;
+  background: $border-color;
+  margin-left: 16px;
+}
+
+.intro {
+  color: $text-secondary;
+  font-size: 1.05rem;
+  margin-bottom: 50px;
+  max-width: 500px;
+}
+
+.content {
+  display: grid;
+  grid-template-columns: 350px 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.infoCard {
+  @include glass-effect;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  transition: all $transition-smooth;
+
+  &:hover {
+    border-color: rgba(108, 99, 255, 0.3);
+    transform: translateY(-2px);
+  }
+}
+
+.infoIcon {
+  font-size: 1.3rem;
+  color: $accent;
+  flex-shrink: 0;
+}
+
+.infoLabel {
+  display: block;
+  font-size: 0.8rem;
+  color: $text-secondary;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+
+.infoValue {
+  font-weight: 600;
+  color: $text-primary;
+  font-size: 0.95rem;
+}
+
+.form {
+  @include glass-effect;
+  padding: 36px;
+}
+
+.formGroup {
+  margin-bottom: 20px;
+}
+
+.input, .textarea {
+  width: 100%;
+  padding: 14px 18px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid $border-color;
+  border-radius: 10px;
+  color: $text-primary;
+  font-size: 0.95rem;
+  font-family: $font-primary;
+  transition: all $transition-fast;
+  outline: none;
+
+  &::placeholder {
+    color: $text-secondary;
+    opacity: 0.6;
+  }
+
+  &:focus {
+    border-color: $accent;
+    box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.1);
+    background: rgba(255, 255, 255, 0.05);
+  }
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.submitBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 32px;
+  background: $accent-gradient;
+  color: #fff;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all $transition-smooth;
+  box-shadow: 0 4px 20px rgba(108, 99, 255, 0.3);
+
+  &:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(108, 99, 255, 0.45);
+  }
+
+  &:disabled {
+    opacity: 0.8;
+    cursor: not-allowed;
+  }
+
+  &.sending {
+    animation: pulse 1s infinite;
+  }
+
+  &.sent {
+    background: #10b981;
+    box-shadow: 0 4px 20px rgba(16, 185, 129, 0.3);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+@include respond(tablet) {
+  .content {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .info {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .infoCard {
+    flex: 1;
+    min-width: 200px;
+  }
+}
+
+@include respond(mobile) {
+  .info {
+    flex-direction: column;
+  }
+}
+
+.submitBtn {
+  // ... estilos existentes
+
+  &.error {
+    background: #ef4444;
+    box-shadow: 0 4px 20px rgba(239, 68, 68, 0.3);
+  }
+}

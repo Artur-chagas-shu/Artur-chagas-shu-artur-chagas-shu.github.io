@@ -1,0 +1,364 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  @include flex-center;
+  overflow: hidden;
+  padding-top: 80px;
+}
+
+.particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  background: $accent;
+  border-radius: 50%;
+  opacity: 0.15;
+  animation: float 4s ease-in-out infinite;
+}
+
+.container {
+  @include container;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  width: 100%;
+}
+
+.content {
+  max-width: 600px;
+}
+
+.greeting {
+  display: inline-block;
+  font-size: 1rem;
+  font-weight: 500;
+  color: $text-secondary;
+  padding: 6px 16px;
+  background: $glass-bg;
+  border: 1px solid $border-color;
+  border-radius: 20px;
+  margin-bottom: 20px;
+  @include fade-in-up(0.1s);
+}
+
+.name {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -2px;
+  margin-bottom: 12px;
+  opacity: 0;
+  transform: translateY(30px);
+
+  animation: fadeInUp 0.8s ease forwards 0.2s, shimmer 3s linear infinite;
+  
+  // Gradiente no texto
+  background: $accent-gradient;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-size: 200% auto;
+}
+
+.titleWrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  @include fade-in-up(0.3s);
+}
+
+.bracket {
+  font-family: $font-mono;
+  font-size: 1.5rem;
+  color: $accent;
+  opacity: 0.7;
+}
+
+.title {
+  font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+  font-weight: 600;
+  color: $text-primary;
+  letter-spacing: -0.5px;
+}
+
+.subtitle {
+  font-size: 1.05rem;
+  color: $text-secondary;
+  margin-bottom: 8px;
+  min-height: 28px;
+  font-family: $font-mono;
+  @include fade-in-up(0.4s);
+  
+  &::after {
+    content: '|';
+    animation: blink 0.8s infinite;
+    color: $accent;
+  }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.description {
+  font-size: 1rem;
+  color: $text-secondary;
+  line-height: 1.7;
+  margin-bottom: 32px;
+  @include fade-in-up(0.5s);
+}
+
+.ctaGroup {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+  @include fade-in-up(0.6s);
+}
+
+.primaryBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 28px;
+  background: $accent-gradient;
+  color: #fff;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all $transition-smooth;
+  box-shadow: 0 8px 30px rgba(108, 99, 255, 0.35);
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(108, 99, 255, 0.5);
+  }
+}
+
+.btnIcon {
+  font-size: 0.8rem;
+  animation: float 2s ease-in-out infinite;
+}
+
+.secondaryBtn {
+  padding: 14px 28px;
+  background: transparent;
+  color: $text-primary;
+  border: 1px solid $border-color;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all $transition-fast;
+
+  &:hover {
+    border-color: $accent;
+    background: rgba(108, 99, 255, 0.08);
+    transform: translateY(-3px);
+  }
+}
+
+.socialRow {
+  display: flex;
+  gap: 24px;
+  @include fade-in-up(0.7s);
+}
+
+.socialLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: $text-secondary;
+  transition: all $transition-fast;
+
+  &:hover {
+    color: $accent;
+    transform: translateY(-2px);
+  }
+}
+
+// Visual
+.visual {
+  @include flex-center;
+  position: relative;
+}
+
+.avatarContainer {
+  position: relative;
+  width: 280px;
+  height: 280px;
+  @include flex-center;
+}
+
+.avatarGlow {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: $accent-gradient;
+  opacity: 0.15;
+  filter: blur(40px);
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+.avatar {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: $bg-card;
+  border: 2px solid $border-color;
+  @include flex-center;
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: $accent-gradient;
+    opacity: 0.08;
+  }
+}
+
+.avatarText {
+  font-size: 3.5rem;
+  font-weight: 800;
+  @include gradient-text;
+  font-family: $font-mono;
+}
+
+.orbitRing {
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  border: 1px solid rgba(108, 99, 255, 0.2);
+  animation: spin 20s linear infinite;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    background: $accent;
+    border-radius: 50%;
+    box-shadow: 0 0 10px $accent;
+  }
+}
+
+.orbitRing2 {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  border: 1px dashed rgba(108, 99, 255, 0.1);
+  animation: spin 30s linear infinite reverse;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+// Floating cards
+.floatingCard {
+  position: absolute;
+  padding: 10px 18px;
+  background: $glass-bg;
+  backdrop-filter: blur(12px);
+  border: 1px solid $glass-border;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: $text-primary;
+  animation: float 4s ease-in-out infinite;
+  box-shadow: $shadow-sm;
+  white-space: nowrap;
+}
+
+.cardIcon { font-size: 1.1rem; }
+
+.card1 { top: 10%; right: -20px; animation-delay: 0s; }
+.card2 { bottom: 25%; left: -30px; animation-delay: 1.5s; }
+.card3 { bottom: 5%; right: 10px; animation-delay: 3s; }
+
+.scrollIndicator {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: $text-secondary;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  opacity: 0.7;
+  transition: $transition-fast;
+
+  &:hover {
+    opacity: 1;
+    color: $accent;
+  }
+}
+
+.scrollLine {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, $accent, transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+@keyframes scrollPulse {
+  0%, 100% { height: 30px; opacity: 0.5; }
+  50% { height: 50px; opacity: 1; }
+}
+
+@include respond(tablet) {
+  .container {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 40px;
+  }
+
+  .content {
+    max-width: 100%;
+    order: 2;
+  }
+
+  .visual {
+    order: 1;
+    transform: scale(0.8);
+  }
+
+  .ctaGroup, .socialRow {
+    justify-content: center;
+  }
+
+  .titleWrapper {
+    justify-content: center;
+  }
+
+  .floatingCard {
+    display: none;
+  }
+}
